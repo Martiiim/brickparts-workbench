@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrickParts Workbench — Fix BrickLink XML, Merge Lists &amp; Subtract Owned Parts</title>
+  <meta name="description" content="Free, 100% browser-local workbench to fix BrickLink 'content is not allowed in prolog' XML errors, convert XML to CSV, merge multiple wanted lists, and subtract owned parts.">
+  <meta property="og:title" content="BrickParts Workbench — Client-Side BrickLink XML &amp; CSV Utility">
+  <meta property="og:description" content="Repair BrickLink Wanted List XMLs, merge MOC parts lists, convert XML/CSV, and subtract owned spare parts with zero uploads and zero accounts.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://martiiim.github.io/brickparts-workbench/">
+  <meta property="og:url" content="https://martiiim.github.io/brickparts-workbench/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">BP</span>
+        <div>
+          <h1 class="brand-title">BrickParts Workbench</h1>
+          <p class="brand-sub">100% client-side XML repair, CSV conversion, list merge &amp; owned-parts subtractor</p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./index.html" aria-current="page">Workbench</a>
+        <a href="./about.html">About &amp; Guide</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <div id="statusBanner" class="banner" role="status" aria-live="polite" hidden></div>
+
+    <section class="card workflow-card" aria-labelledby="workflowHeading">
+      <div class="card-head">
+        <h2 id="workflowHeading">1. Import, Repair, Merge, or Subtract</h2>
+        <span class="privacy-pill">Runs offline in browser • Zero server uploads</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Workbench tools">
+        <button type="button" role="tab" class="tab-btn is-active" data-mode-tab="repair" aria-selected="true">
+          Repair &amp; Convert
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-mode-tab="merge" aria-selected="false">
+          Merge Lists
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-mode-tab="subtract" aria-selected="false">
+          Subtract Owned Parts
+        </button>
+      </div>
+
+      <!-- MODE 1: REPAIR & CONVERT -->
+      <div class="tab-panel" data-mode-panel="repair">
+        <p class="help-text">
+          Paste or drop a BrickLink Wanted List <code>.xml</code>, BrickLink <code>.csv</code>, Rebrickable <code>.csv</code>, or Pick a Brick <code>.csv</code>.
+          Automatically strips <code>&lt;?xml ...?&gt;</code> prolog headers, BOMs, and unescaped <code>&amp;</code> characters that trigger BrickLink errors.
+        </p>
+        <div class="input-header">
+          <label for="primaryInput">Parts List Input (XML / CSV / TSV)</label>
+          <div class="inline-actions">
+            <label class="file-label" for="primaryFile">Choose File</label>
+            <input id="primaryFile" type="file" accept=".xml,.csv,.tsv,.txt" class="sr-only">
+            <button type="button" id="btnLoadBrokenSample" class="btn btn-secondary btn-xs">Load Broken XML Sample</button>
+          </div>
+        </div>
+        <textarea id="primaryInput" rows="7" placeholder="Paste <INVENTORY>...</INVENTORY> XML or CSV rows here, or drag &amp; drop a file..."></textarea>
+        <div class="panel-actions">
+          <button type="button" id="btnRepairConvert" class="btn btn-primary">Parse, Repair &amp; Load Workbench</button>
+        </div>
+      </div>
+
+      <!-- MODE 2: MERGE LISTS -->
+      <div class="tab-panel" data-mode-panel="merge" hidden>
+        <p class="help-text">
+          Combine 2 or 3 BrickLink XML or Rebrickable/BrickLink CSV lists into one clean list. Sums <code>MINQTY</code> and <code>QTYFILLED</code> for matching parts instead of throwing BrickLink duplicate errors.
+        </p>
+        <div class="merge-grid">
+          <div class="input-block">
+            <div class="input-header">
+              <label for="mergeInputA">List A</label>
+              <label class="file-label" for="mergeFileA">File</label>
+              <input id="mergeFileA" type="file" accept=".xml,.csv,.tsv,.txt" class="sr-only">
+            </div>
+            <textarea id="mergeInputA" rows="5" placeholder="Paste or drop List A..."></textarea>
+          </div>
+          <div class="input-block">
+            <div class="input-header">
+              <label for="mergeInputB">List B</label>
+              <label class="file-label" for="mergeFileB">File</label>
+              <input id="mergeFileB" type="file" accept=".xml,.csv,.tsv,.txt" class="sr-only">
+            </div>
+            <textarea id="mergeInputB" rows="5" placeholder="Paste or drop List B..."></textarea>
+          </div>
+          <div class="input-block">
+            <div class="input-header">
+              <label for="mergeInputC">List C (Optional)</label>
+              <label class="file-label" for="mergeFileC">File</label>
+              <input id="mergeFileC" type="file" accept=".xml,.csv,.tsv,.txt" class="sr-only">
+            </div>
+            <textarea id="mergeInputC" rows="5" placeholder="Optional 3rd list..."></textarea>
+          </div>
+        </div>
+        <div class="panel-actions between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="mergeMatchCondition">
+            Keep New (N) vs Used (U) conditions separate when merging
+          </label>
+          <div class="inline-actions">
+            <button type="button" id="btnLoadMergeSamples" class="btn btn-secondary btn-xs">Load 2-MOC Merge Sample</button>
+            <button type="button" id="btnMergeLists" class="btn btn-primary">Merge Lists</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 3: SUBTRACT OWNED -->
+      <div class="tab-panel" data-mode-panel="subtract" hidden>
+        <p class="help-text">
+          Deduct parts you already own (from a spare-parts CSV, past BrickLink order XML, or saved snapshot) from your target MOC Wanted List.
+        </p>
+        <div class="merge-grid two-col">
+          <div class="input-block">
+            <div class="input-header">
+              <label for="subtractTargetInput">Target Wanted List (leave blank to use active workbench)</label>
+              <label class="file-label" for="subtractTargetFile">File</label>
+              <input id="subtractTargetFile" type="file" accept=".xml,.csv,.tsv,.txt" class="sr-only">
+            </div>
+            <textarea id="subtractTargetInput" rows="5" placeholder="Leave empty to subtract from the current workbench table below, or paste a target XML/CSV..."></textarea>
+          </div>
+          <div class="input-block">
+            <div class="input-header">
+              <label for="ownedInput">Owned / Spare Parts Inventory</label>
+              <label class="file-label" for="ownedFile">File</label>
+              <input id="ownedFile" type="file" accept=".xml,.csv,.tsv,.txt" class="sr-only">
+            </div>
+            <textarea id="ownedInput" rows="5" placeholder="Paste or drop XML/CSV of parts you already have..."></textarea>
+          </div>
+        </div>
+        <div class="panel-actions between">
+          <div class="inline-controls">
+            <label for="subtractMode" class="small-label">Subtraction behavior:</label>
+            <select id="subtractMode" class="select-sm">
+              <option value="reduce-minqty">Reduce Wanted Qty (MINQTY) to remaining needed</option>
+              <option value="apply-have">Record into Have Qty (QTYFILLED) for BrickLink Buy All</option>
+            </select>
+            <label class="checkbox-label">
+              <input type="checkbox" id="subtractDropFulfilled">
+              Drop 0-remaining fulfilled lots
+            </label>
+          </div>
+          <div class="inline-actions">
+            <button type="button" id="btnLoadSubtractSample" class="btn btn-secondary btn-xs">Load Subtract Sample</button>
+            <button type="button" id="btnSubtractOwned" class="btn btn-primary">Subtract Owned Parts</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="diagnosticsPanel" class="diagnostics" hidden></div>
+    </section>
+
+    <!-- KPI BAR -->
+    <section class="kpi-grid" aria-label="Parts summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Unique Lots</span>
+        <strong id="kpiLots" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Wanted Pieces</span>
+        <strong id="kpiWanted" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Owned (Have)</span>
+        <strong id="kpiHave" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card accent">
+        <span class="kpi-label">Remaining to Buy</span>
+        <strong id="kpiRemaining" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Needs Review</span>
+        <strong id="kpiWarnings" class="kpi-value">0</strong>
+      </div>
+    </section>
+
+    <!-- WORKBENCH TABLE -->
+    <section class="card" aria-labelledby="workbenchHeading">
+      <div class="card-head">
+        <h2 id="workbenchHeading">2. Review &amp; Edit Parts</h2>
+        <div class="inline-actions">
+          <button type="button" id="btnClearWorkbench" class="btn btn-ghost btn-xs">Clear Table</button>
+        </div>
+      </div>
+
+      <div id="colorOverrideBar" class="override-bar" hidden></div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label for="searchParts" class="sr-only">Filter parts by ID, color, or remarks</label>
+          <input id="searchParts" type="search" placeholder="Search part ID, color name/ID, or remarks...">
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter by status">
+          <button type="button" class="chip is-active" data-status-filter="all">All</button>
+          <button type="button" class="chip" data-status-filter="needed">Still Needed</button>
+          <button type="button" class="chip" data-status-filter="fulfilled">Fulfilled</button>
+          <button type="button" class="chip" data-status-filter="warnings">Warnings</button>
+        </div>
+      </div>
+
+      <div class="add-row-bar">
+        <input id="newPartId" type="text" placeholder="Part ID (e.g. 3001)" aria-label="New part ID">
+        <input id="newPartColor" type="text" placeholder="BL Color ID (e.g. 11)" aria-label="New BrickLink color ID">
+        <input id="newPartQty" type="number" min="1" value="1" aria-label="New part quantity">
+        <button type="button" id="btnAddPartRow" class="btn btn-secondary btn-xs">+ Add Row</button>
+      </div>
+
+      <div id="emptyTableState" class="empty-state">
+        <p><strong>No parts loaded yet.</strong></p>
+        <p class="muted">Paste XML/CSV above or click <em>Load Broken XML Sample</em> to test prolog repair, merging, and subtraction.</p>
+      </div>
+
+      <div id="tableWrap" class="table-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Item ID</th>
+              <th>BrickLink Color</th>
+              <th>Want</th>
+              <th>Have</th>
+              <th>To Buy</th>
+              <th>Remarks</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="partsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- EXPORT & LOCAL SNAPSHOTS -->
+    <div class="bottom-grid">
+      <section class="card" aria-labelledby="exportHeading">
+        <div class="card-head">
+          <h2 id="exportHeading">3. Export BrickLink-Ready Output</h2>
+        </div>
+        <label class="checkbox-label export-toggle">
+          <input type="checkbox" id="excludeZeroToggle" checked>
+          Exclude fulfilled items (0 remaining to buy) from BrickLink XML export
+        </label>
+        <div class="export-actions">
+          <button type="button" id="btnCopyXml" class="btn btn-primary">Copy BrickLink XML</button>
+          <button type="button" id="btnDownloadXml" class="btn btn-secondary">Download .xml</button>
+          <button type="button" id="btnDownloadBlCsv" class="btn btn-secondary">Download BrickLink .csv</button>
+          <button type="button" id="btnDownloadRbCsv" class="btn btn-secondary">Download Rebrickable .csv</button>
+        </div>
+        <label for="xmlOutput" class="small-label">BrickLink Wanted List XML Preview (Prolog-free, ready to paste)</label>
+        <textarea id="xmlOutput" rows="8" readonly placeholder="Valid <INVENTORY>...</INVENTORY> output appears here..."></textarea>
+        <p class="upload-tip">
+          <strong>BrickLink upload tip:</strong> Go to <em>Want &rarr; Upload &rarr; Upload BrickLink XML format</em> and paste the copied XML directly into the text box (do not upload raw <code>.xml</code> into the <code>.bsx</code> file tab).
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="snapshotsHeading">
+        <div class="card-head">
+          <h2 id="snapshotsHeading">Saved Local Lists</h2>
+          <button type="button" id="btnClearAllStorage" class="btn btn-ghost btn-xs">Clear Local Data</button>
+        </div>
+        <p class="help-text">
+          Save cleaned MOC lists or your spare-parts inventory in this browser's <code>localStorage</code> so you can subtract them on future builds.
+        </p>
+        <div class="save-bar">
+          <label for="snapshotName" class="sr-only">Snapshot name</label>
+          <input id="snapshotName" type="text" placeholder="e.g. Spare Technic Bin or MOC Rover">
+          <button type="button" id="btnSaveSnapshot" class="btn btn-secondary">Save Snapshot</button>
+        </div>
+        <div id="snapshotsList" class="snapshots-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>BrickParts Workbench — Independent free utility. Not affiliated with LEGO Group or BrickLink.</p>
+      <div class="footer-links">
+        <a href="./about.html">About &amp; Format Guide</a>
+        <a href="./privacy.html">Privacy Notice</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Notice — BrickParts Workbench</title>
+  <meta name="description" content="Privacy notice for BrickParts Workbench: zero server uploads, zero analytics trackers, local-only browser storage.">
+  <link rel="canonical" href="https://martiiim.github.io/brickparts-workbench/privacy.html">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">BP</span>
+        <div>
+          <h1 class="brand-title">BrickParts Workbench</h1>
+          <p class="brand-sub">Privacy &amp; data handling</p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./index.html">Workbench</a>
+        <a href="./about.html">About &amp; Guide</a>
+        <a href="./privacy.html" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <article class="card prose-card">
+      <h2>Privacy Notice</h2>
+      <p>
+        <strong>Zero Server Uploads:</strong> All XML parsing, CSV conversion, list merging, and owned-parts subtraction happen strictly inside your browser using JavaScript. Your parts lists are never transmitted to any server.
+      </p>
+      <p>
+        <strong>No Accounts &amp; No Tracking:</strong> BrickParts Workbench does not require sign-up, does not set advertising cookies, and loads no third-party analytics scripts or external font CDNs.
+      </p>
+      <p>
+        <strong>Local Storage Only:</strong> When you edit the workbench or save a named snapshot, data is stored solely in your own browser's <code>localStorage</code> under the key <code>brickparts_workbench_v1</code>. You can erase all stored data at any time using the <strong>Clear Local Data</strong> button on the Workbench page.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>BrickParts Workbench — Independent free utility. Not affiliated with LEGO Group or BrickLink.</p>
+      <div class="footer-links">
+        <a href="./index.html">Back to Workbench</a>
+        <a href="./about.html">About &amp; Guide</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+export const BROKEN_XML_SAMPLE = `\uFEFF  <?xml version="1.0" encoding="UTF-8"?>
+<!-- Exported from CAD / Studio -->
+<INVENTORY>
+  <ITEM>
+    <ITEMTYPE>P</ITEMTYPE>
+    <ITEMID>3001</ITEMID>
+    <COLOR>11</COLOR>
+    <MINQTY>12</MINQTY>
+    <REMARKS>Chassis & Frame Base</REMARKS>
+  </ITEM>
+  <ITEM>
+    <ITEMID>3020</ITEMID>
+    <COLOR>86</COLOR>
+    <MINQTY>8</MINQTY>
+    <QTYFILLED>2</QTYFILLED>
+    <CONDITION>N</CONDITION>
+    <REMARKS>Deck <Top></REMARKS>
+  </ITEM>
+  <ITEM>
+    <ITEMTYPE>P</ITEMTYPE>
+    <ITEMID>3710</ITEMID>
+    <COLOR>5</COLOR>
+    <MINQTY>6</MINQTY>
+  </ITEM>
+</INVENTORY>
+Trailing note ignored`;
+
+export const MERGE_LIST_A_SAMPLE = `<INVENTORY>
+  <ITEM>
+    <ITEMTYPE>P</ITEMTYPE>
+    <ITEMID>3001</ITEMID>
+    <COLOR>11</COLOR>
+    <MINQTY>10</MINQTY>
+    <REMARKS>Rover Chassis</REMARKS>
+  </ITEM>
+  <ITEM>
+    <ITEMTYPE>P</ITEMTYPE>
+    <ITEMID>3023</ITEMID>
+    <COLOR>86</COLOR>
+    <MINQTY>16</MINQTY>
+    <REMARKS>Rover Chassis</REMARKS>
+  </ITEM>
+  <ITEM>
+    <ITEMTYPE>P</ITEMTYPE>
+    <ITEMID>3069b</ITEMID>
+    <COLOR>1</COLOR>
+    <MINQTY>4</MINQTY>
+    <REMARKS>Solar Panel</REMARKS>
+  </ITEM>
+</INVENTORY>`;
+
+export const MERGE_LIST_B_SAMPLE = `Part,Color,Quantity
+3001,0,6
+3023,71,8
+32000,72,4`;
+
+export const OWNED_INVENTORY_SAMPLE = `ITEMTYPE,ITEMID,COLOR,MINQTY,REMARKS
+P,3001,11,8,Spare Bin A3
+P,3023,86,24,Drawer B1
+P,3069b,1,2,Loose Tray`;

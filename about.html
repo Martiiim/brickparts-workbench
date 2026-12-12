@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Format Guide — BrickParts Workbench</title>
+  <meta name="description" content="How BrickParts Workbench fixes BrickLink XML prolog errors, converts XML and CSV, merges MOC lists, and subtracts owned parts locally.">
+  <link rel="canonical" href="https://martiiim.github.io/brickparts-workbench/about.html">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">BP</span>
+        <div>
+          <h1 class="brand-title">BrickParts Workbench</h1>
+          <p class="brand-sub">Format reference &amp; troubleshooting guide</p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./index.html">Workbench</a>
+        <a href="./about.html" aria-current="page">About &amp; Guide</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <article class="card prose-card">
+      <h2>About BrickParts Workbench</h2>
+      <p>
+        BrickParts Workbench is a free, open-source, 100% browser-based utility built for LEGO MOC builders and BrickLink shoppers. It runs entirely on your device with no accounts, no cloud uploads, and no paywalls.
+      </p>
+
+      <h3>Fixing "Invalid file format: content is not allowed in prolog"</h3>
+      <ul>
+        <li>Many CAD exports include <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code>, UTF-8 Byte Order Marks (BOM), or leading comments before <code>&lt;INVENTORY&gt;</code>. BrickLink's XML paste box rejects any text before <code>&lt;INVENTORY&gt;</code>.</li>
+        <li>Unescaped ampersands (<code>&amp;</code>) inside <code>&lt;REMARKS&gt;</code> also break BrickLink XML parsing.</li>
+        <li>When pasting your repaired output into BrickLink, choose <strong>Want &rarr; Upload &rarr; Upload BrickLink XML format</strong> and paste into the text box rather than attaching a file into the <code>.bsx</code> file uploader.</li>
+      </ul>
+
+      <h3>Color ID Mapping Transparency</h3>
+      <p>
+        BrickLink and Rebrickable use different numeric Color IDs (for example, Black is BrickLink <code>11</code> vs Rebrickable <code>0</code>; White is BrickLink <code>1</code> vs Rebrickable <code>15</code>). BrickParts Workbench includes a verified core mapping for common colors and explicitly flags any unmapped ID so you can confirm or override it before exporting.
+      </p>
+
+      <h3>Contact &amp; Feedback</h3>
+      <p>
+        Issues, missing color mappings, or feature suggestions can be reported in the project repository issue tracker or via the README instructions included with this package.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>BrickParts Workbench — Independent free utility. Not affiliated with LEGO Group or BrickLink.</p>
+      <div class="footer-links">
+        <a href="./index.html">Back to Workbench</a>
+        <a href="./privacy.html">Privacy Notice</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

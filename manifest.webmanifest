@@ -1,0 +1,17 @@
+{
+  "name": "BrickParts Workbench",
+  "short_name": "BrickParts",
+  "description": "100% browser-local BrickLink Wanted List XML repairer, CSV converter, list merger, and owned-parts subtractor.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
